@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -67,9 +68,13 @@ func main() {
 
 func serve(ctx context.Context) {
 	log.Printf("server: starting, env: %v\n", env.Env())
-	db := database.GetDB(ctx)
+	assets, err := fs.Sub(frontendFS, "frontend/dist")
+	if err != nil {
+		log.Fatalf("server: unable to open assets: %v\n", err)
+	}
 
-	app := server.NewServer(db)
+	db := database.GetDB(ctx)
+	app := server.NewServer(db, http.FS(assets))
 
 	port := os.Getenv("PORT")
 	if port == "" {

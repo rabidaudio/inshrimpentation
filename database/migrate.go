@@ -2,15 +2,18 @@ package database
 
 import (
 	"database/sql"
-	"fmt"
+	"embed"
 	"log"
-	"path"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/sqlite"
 
 	_ "github.com/golang-migrate/migrate/v4/source/file"
+	"github.com/golang-migrate/migrate/v4/source/iofs"
 )
+
+//go:embed migrations
+var migrationsFS embed.FS
 
 func RunMigrations(db *DB) error {
 	if db == nil {
@@ -26,13 +29,11 @@ func RunMigrations(db *DB) error {
 	if err != nil {
 		return err
 	}
-	root, err := findProjectRoot()
+	iom, err := iofs.New(migrationsFS, "migrations")
 	if err != nil {
 		return err
 	}
-	path := path.Join(root, "database/migrations")
-	path = fmt.Sprintf("file://%v", path)
-	m, err := migrate.NewWithDatabaseInstance(path, "sqlite", driver)
+	m, err := migrate.NewWithInstance("iofs", iom, "sqlite", driver)
 	if err != nil {
 		return err
 	}
