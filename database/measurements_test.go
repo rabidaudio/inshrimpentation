@@ -8,8 +8,7 @@ import (
 )
 
 func TestMeasurements(t *testing.T) {
-	db, err := Init()
-	assert.NoError(t, err)
+	db := GetTestDB(t)
 
 	m := Measurement{
 		Time:  time.Date(2026, 11, 1, 15, 00, 00, 00, time.UTC),
@@ -17,7 +16,7 @@ func TestMeasurements(t *testing.T) {
 		Value: 8.5,
 	}
 
-	err = db.Record(t.Context(), &m)
+	err := db.Record(t.Context(), &m)
 	assert.NoError(t, err)
 
 	// read the measurements in that year

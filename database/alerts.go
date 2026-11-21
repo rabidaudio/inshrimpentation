@@ -51,13 +51,17 @@ func (db *DB) SupressAlert(ctx context.Context, a *Alert) error {
 	return nil
 }
 
-func (db *DB) GetAlerts(ctx context.Context, all bool) ([]*Alert, error) {
-	query := `SELECT id, type, time, suppressed, message FROM alerts`
+func (db *DB) GetAlerts(ctx context.Context, all bool, timeRange TimeRange, pr *PageReq) ([]*Alert, error) {
+	query := `SELECT id, type, time, suppressed, message FROM alerts
+		WHERE time >= ? AND time < ?`
 	if !all {
-		query += ` WHERE suppressed = FALSE`
+		query += ` AND suppressed = FALSE`
 	}
 	query += ` ORDER BY time DESC`
-	rows, err := db.db.QueryContext(ctx, query)
+	if pr != nil {
+		query += pr.sqlQuery()
+	}
+	rows, err := db.db.QueryContext(ctx, query, timeRange[0], timeRange[1])
 	if err != nil {
 		return nil, err
 	}

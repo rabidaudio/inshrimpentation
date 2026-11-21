@@ -10,12 +10,11 @@ import (
 )
 
 func TestConfigure(t *testing.T) {
-	db, err := database.Init()
-	assert.NoError(t, err)
+	db := database.GetTestDB(t)
 
 	ctx := database.WithDB(t.Context(), db)
 
-	err = configure(ctx, "default_config.yml")
+	err := configure(ctx, "default_config.yml")
 	assert.NoError(t, err)
 
 	confs, err := db.GetConfigs(ctx)
@@ -41,12 +40,11 @@ func TestConfigure(t *testing.T) {
 }
 
 func TestCheck(t *testing.T) {
-	db, err := database.Init()
-	assert.NoError(t, err)
+	db := database.GetTestDB(t)
 
 	ctx := database.WithDB(t.Context(), db)
 
-	err = configure(ctx, "default_config.yml")
+	err := configure(ctx, "default_config.yml")
 	assert.NoError(t, err)
 
 	err = check(ctx)

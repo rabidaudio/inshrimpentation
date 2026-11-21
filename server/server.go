@@ -20,10 +20,6 @@ import (
 
 type RouteBuilder func(r chi.Router)
 
-var routers = []RouteBuilder{
-	// ADD ROUTES HERE
-}
-
 func NewServer(db *database.DB) http.Handler {
 	r := chi.NewRouter()
 
@@ -37,10 +33,8 @@ func NewServer(db *database.DB) http.Handler {
 
 	// health check
 	r.Get("/", HealthCheck)
-	// routes from other packages
-	for _, rb := range routers {
-		rb(r)
-	}
+	// other routes
+	apiBuilder(r)
 
 	s := chi.NewRouter()
 

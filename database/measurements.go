@@ -45,10 +45,10 @@ func (db *DB) Record(ctx context.Context, m *Measurement) error {
 	return nil
 }
 
-func (db *DB) GetMeasurements(ctx context.Context, mt MeasurementType, timeRange [2]time.Time) ([]*Measurement, error) {
+func (db *DB) GetMeasurements(ctx context.Context, mt MeasurementType, timeRange TimeRange) ([]*Measurement, error) {
 	rows, err := db.db.QueryContext(ctx,
 		`SELECT time, type, value FROM measurements
-		WHERE type = ? AND time >= ? and time < ? ORDER BY TIME ASC`,
+		WHERE type = ? AND time >= ? AND time < ? ORDER BY TIME ASC`,
 		mt, timeRange[0], timeRange[1])
 	if err != nil {
 		return nil, err

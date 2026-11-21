@@ -8,8 +8,7 @@ import (
 )
 
 func TestAlerts(t *testing.T) {
-	db, err := Init()
-	assert.NoError(t, err)
+	db := GetTestDB(t)
 
 	// create an alert
 	a1 := Alert{
@@ -18,13 +17,13 @@ func TestAlerts(t *testing.T) {
 		Suppressed: false,
 		Message:    "hello world",
 	}
-	err = db.AddAlert(t.Context(), &a1)
+	err := db.AddAlert(t.Context(), &a1)
 	assert.NoError(t, err, "should insert")
 
 	assert.NotEqual(t, 0, a1.id, "should have set an id")
 
 	// query for unsuppressed alerts
-	res1, err := db.GetAlerts(t.Context(), false)
+	res1, err := db.GetAlerts(t.Context(), false, AllTimeRange(), nil)
 	assert.NoError(t, err, "should query")
 	assert.Equal(t, 1, len(res1), "should return 1 result")
 
@@ -36,12 +35,12 @@ func TestAlerts(t *testing.T) {
 	assert.NoError(t, err, "should allow suppressing alerts")
 
 	// should no longer return
-	res2, err := db.GetAlerts(t.Context(), false)
+	res2, err := db.GetAlerts(t.Context(), false, AllTimeRange(), &PageReq{Limit: 1, Offset: 0})
 	assert.NoError(t, err, "should query")
 	assert.Equal(t, 0, len(res2), "should return no results")
 
 	// ...unless all alerts are included
-	res3, err := db.GetAlerts(t.Context(), true)
+	res3, err := db.GetAlerts(t.Context(), true, AllTimeRange(), nil)
 	assert.NoError(t, err, "should query")
 	assert.Equal(t, 1, len(res3), "should return 1 result")
 	a3 := res3[0]

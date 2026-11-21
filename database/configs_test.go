@@ -8,12 +8,9 @@ import (
 )
 
 func TestConfigs(t *testing.T) {
-	// assert.NoError(t, Create())
+	db := GetTestDB(t)
 
-	db, err := Init()
-	assert.NoError(t, err)
-
-	err = db.SetInterval(t.Context(), string(WaterLevel), 1*time.Hour)
+	err := db.SetInterval(t.Context(), string(WaterLevel), 1*time.Hour)
 	assert.NoError(t, err)
 
 	res1, err := db.GetConfigs(t.Context())
