@@ -20,7 +20,7 @@ import (
 
 type RouteBuilder func(r chi.Router)
 
-func NewServer(db *database.DB, assetSrc http.FileSystem) http.Handler {
+func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
 	r := chi.NewRouter()
 
 	// attach db to context
@@ -49,7 +49,7 @@ func NewServer(db *database.DB, assetSrc http.FileSystem) http.Handler {
 	s.Mount("/api", r)
 
 	// serve static files from dist outside of /api path
-	s.Mount("/", http.FileServer(assetSrc))
+	s.Mount("/", assetSrc)
 
 	return s
 }

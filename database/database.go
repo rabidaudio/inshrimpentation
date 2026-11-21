@@ -117,14 +117,14 @@ func StorageRoot() string {
 		}
 		return fmt.Sprintf("%v/storage", home)
 	}
-	root, err := findProjectRoot()
+	root, err := ProjectRoot()
 	if err != nil {
 		panic(err)
 	}
 	return path.Join(root, "storage")
 }
 
-func findProjectRoot() (string, error) {
+func ProjectRoot() (string, error) {
 	dir, err := os.Getwd()
 	if err != nil {
 		return "", err

@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -68,19 +67,32 @@ func main() {
 
 func serve(ctx context.Context) {
 	log.Printf("server: starting, env: %v\n", env.Env())
-	assets, err := fs.Sub(frontendFS, "frontend/dist")
+
+	var assets server.AssetHost
+	var err error
+	if env.IsDev() {
+		// in dev we want to use the local assets so that we can pickup changes
+		assets, err = server.DevServerAssets(ctx, "http://localhost:8888")
+	} else {
+		// in production we want the assets statically bundled into the binary
+		assets, err = server.StaticEmbeddedAssets(frontendFS, "frontend/dist")
+	}
 	if err != nil {
 		log.Fatalf("server: unable to open assets: %v\n", err)
 	}
 
 	db := database.GetDB(ctx)
-	app := server.NewServer(db, http.FS(assets))
+	app := server.NewServer(db, assets)
 
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 	addr := ":" + port
+	if env.IsDev() {
+		// explicitly bind to localhost in dev to avoid security warnings
+		addr = "localhost" + addr
+	}
 	s := http.Server{Addr: addr, Handler: app}
 
 	esrv := make(chan error)
