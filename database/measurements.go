@@ -16,9 +16,9 @@ const (
 )
 
 type Measurement struct {
-	Time  time.Time
-	Type  MeasurementType
-	Value float64
+	Time  time.Time       `json:"time"`
+	Type  MeasurementType `json:"type"`
+	Value float64         `json:"value"`
 }
 
 func (m *Measurement) Formatted() string {
@@ -45,10 +45,11 @@ func (db *DB) Record(ctx context.Context, m *Measurement) error {
 	return nil
 }
 
-func (db *DB) GetMeasurements(ctx context.Context, mt MeasurementType, timeRange TimeRange) ([]*Measurement, error) {
+func (db *DB) GetMeasurements(ctx context.Context, mt MeasurementType, timeRange TimeRange, pr *PageReq) ([]*Measurement, error) {
 	rows, err := db.db.QueryContext(ctx,
 		`SELECT time, type, value FROM measurements
-		WHERE type = ? AND time >= ? AND time < ? ORDER BY TIME ASC`,
+		WHERE type = ? AND time >= ? AND time < ? ORDER BY TIME ASC`+
+			pr.sqlQuery(),
 		mt, timeRange[0], timeRange[1])
 	if err != nil {
 		return nil, err

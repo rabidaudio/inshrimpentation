@@ -11,7 +11,7 @@ function getThemeValue(name) {
     return match[0][1].trim()
 }
 
-export const Colors = [
+export const Colors = Object.fromEntries([
     '@blue',
     '@blueDark',
     '@green',
@@ -20,7 +20,13 @@ export const Colors = [
     '@orange',
     '@pink',
     '@purple',
-].map(getThemeValue)
+].map(n => [n, getThemeValue(n)]))
 
 export const SansFontFamily = getThemeValue('@sansFontFamily')
 export const SerifFontFamily = getThemeValue('@serifFontFamily')
+
+let i = 0
+export function getNextThemeColor() {
+    const colors = Object.values(Colors)
+    return colors[i++ % colors.length]
+}

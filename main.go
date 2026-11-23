@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -13,6 +13,7 @@ import (
 	"github.com/rabidaudio/api/env"
 	"github.com/rabidaudio/inshrimpentation/database"
 	"github.com/rabidaudio/inshrimpentation/instruments"
+	"github.com/rabidaudio/inshrimpentation/logger"
 	"github.com/rabidaudio/inshrimpentation/server"
 	"github.com/rabidaudio/inshrimpentation/tasks"
 )
@@ -26,38 +27,40 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
+	ctx = logger.WithLogger(ctx, logger.Logger())
+
 	db, err := database.Init()
 	if err != nil {
-		log.Fatalf("unable to start database: %v\n", err)
+		logger.Fatalc(ctx, "unable to start database: %v\n", err)
 	}
 	defer db.Close()
-	dbctx := database.WithDB(ctx, db)
+	ctx = database.WithDB(ctx, db)
 
 	switch cmd {
 	case "measure":
 		measure(ctx)
 	case "configure":
 		if len(os.Args) < 3 {
-			log.Fatalf("path required")
+			logger.Fatalc(ctx, "path required")
 		}
 		path := os.Args[2]
-		err = configure(dbctx, path)
+		err = configure(ctx, path)
 		if err != nil {
-			log.Fatalf("configure: %v\n", err)
+			logger.Fatalc(ctx, "configure: %v\n", err)
 		}
 	case "check":
-		err := check(dbctx)
+		err := check(ctx)
 		if err != nil {
-			log.Fatalf("configure: %v\n", err)
+			logger.Fatalc(ctx, "configure: %v\n", err)
 		}
 
 	default:
-		cctx, cancel := context.WithCancelCause(dbctx)
+		cctx, cancel := context.WithCancelCause(ctx)
 
 		go func() {
 			err := monitor(cctx)
 			if err != nil {
-				log.Printf("monitor: problem running tasks: %v\n", err)
+				logger.Log(ctx, slog.LevelWarn, "monitor: problem running tasks: %v\n", err)
 			}
 			cancel(err) // interrupt the server
 		}()
@@ -66,7 +69,7 @@ func main() {
 }
 
 func serve(ctx context.Context) {
-	log.Printf("server: starting, env: %v\n", env.Env())
+	logger.Infoc(ctx, "server: starting, env: %v\n", env.Env())
 
 	var assets server.AssetHost
 	var err error
@@ -78,7 +81,7 @@ func serve(ctx context.Context) {
 		assets, err = server.StaticEmbeddedAssets(frontendFS, "frontend/dist")
 	}
 	if err != nil {
-		log.Fatalf("server: unable to open assets: %v\n", err)
+		logger.Fatalc(ctx, "server: unable to open assets: %v\n", err)
 	}
 
 	db := database.GetDB(ctx)
@@ -112,7 +115,7 @@ func serve(ctx context.Context) {
 	select {
 	case err := <-esrv:
 		if err != nil {
-			log.Fatalf("server: error %v", err)
+			logger.Fatalc(ctx, "server: error %v", err)
 		}
 	case <-ctx.Done():
 		// Give in-flight requests a bounded window to finish.
@@ -129,7 +132,7 @@ func serve(ctx context.Context) {
 
 // periodically check the status of the tank
 func monitor(ctx context.Context) error {
-	log.Printf("monitor: starting\n")
+	logger.Infoc(ctx, "monitor: starting\n")
 	for {
 		check(ctx)
 
@@ -139,13 +142,13 @@ func monitor(ctx context.Context) error {
 }
 
 func check(ctx context.Context) error {
-	log.Printf("monitor: running tasks\n")
+	logger.Infoc(ctx, "monitor: running tasks\n")
 	_, alerts, err := tasks.RunAllTasks(ctx, false)
 	if err != nil {
 		return err
 	}
 	for _, a := range alerts {
-		log.Printf("alert: %v: %v\n", a.Type, a.Message)
+		logger.Infoc(ctx, "alert: %v: %v\n", a.Type, a.Message)
 	}
 	return nil
 }
@@ -153,9 +156,9 @@ func check(ctx context.Context) error {
 func measure(ctx context.Context) {
 	mm, err := instruments.Measure(ctx)
 	if err != nil {
-		log.Fatalf("measure: %v\n", err)
+		logger.Fatalc(ctx, "measure: %v\n", err)
 	}
 	for _, m := range mm {
-		log.Printf("[%v] %v: %v\n", m.Time, m.Type, m.Formatted())
+		logger.Infoc(ctx, "[%v] %v: %v\n", m.Time, m.Type, m.Formatted())
 	}
 }

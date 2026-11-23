@@ -15,8 +15,10 @@
   },
   "dependencies": {
     "chart.js": "^4.6.1",
+    "chartjs-adapter-moment": "^1.0.1",
     "chartjs-plugin-autocolors": "^0.5.2",
     "deepmerge-ts": "^8.0.2",
-    "geo-bootstrap": "github:divshot/geo-bootstrap"
+    "geo-bootstrap": "github:divshot/geo-bootstrap",
+    "moment": "^2.31.0"
   }
 }

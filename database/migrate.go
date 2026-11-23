@@ -3,10 +3,11 @@ package database
 import (
 	"database/sql"
 	"embed"
-	"log"
+	"log/slog"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/sqlite"
+	"github.com/rabidaudio/inshrimpentation/logger"
 
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 	"github.com/golang-migrate/migrate/v4/source/iofs"
@@ -37,20 +38,22 @@ func RunMigrations(db *DB) error {
 	if err != nil {
 		return err
 	}
-	m.Log = migrateLogger{}
+	m.Log = migrateLogger{Logger: logger.Logger()}
 
 	err = m.Up()
 	if err == migrate.ErrNoChange {
-		log.Printf("migrations: up-to-date")
+		m.Log.Printf("migrations: up-to-date")
 		return nil
 	}
 	return err
 }
 
-type migrateLogger struct{}
+type migrateLogger struct {
+	*slog.Logger
+}
 
-func (_ migrateLogger) Printf(format string, v ...interface{}) {
-	log.Printf("migrate:"+format, v...)
+func (ml migrateLogger) Printf(format string, v ...interface{}) {
+	ml.Log(nil, slog.LevelInfo, "migrate:"+format, v...)
 }
 
 func (_ migrateLogger) Verbose() bool {

@@ -7,11 +7,12 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"log"
 	"os"
 	"path"
 
 	"github.com/rabidaudio/api/env"
+	"github.com/rabidaudio/inshrimpentation/logger"
+	sqldblogger "github.com/simukti/sqldb-logger"
 	_ "modernc.org/sqlite"
 )
 
@@ -50,17 +51,20 @@ func (db *DB) Close() error {
 }
 
 func Init() (*DB, error) {
-	log.Printf("open db: %v\n", dbpath())
+	logger.Info("open db: %v\n", dbpath())
 	if env.IsProd() {
 		// make sure directory exists
 		if err := os.MkdirAll(path.Dir(dbpath()), 0664); err != nil {
 			return nil, err
 		}
 	}
-	db, err := sql.Open("sqlite", fmt.Sprintf("file:%s?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)", dbpath()))
+	dsn := fmt.Sprintf("file:%s?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)", dbpath())
+	rawdb, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
 	}
+
+	db := sqldblogger.OpenDriver(dsn, rawdb.Driver(), logger.SqlLoggerAdapter{Logger: logger.Logger()})
 
 	db.SetMaxOpenConns(4)
 	db.SetMaxIdleConns(4)

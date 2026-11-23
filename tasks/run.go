@@ -3,11 +3,11 @@ package tasks
 import (
 	"context"
 	"fmt"
-	"log"
 	"sync"
 	"time"
 
 	"github.com/rabidaudio/inshrimpentation/database"
+	"github.com/rabidaudio/inshrimpentation/logger"
 	"golang.org/x/sync/errgroup"
 )
 
@@ -41,22 +41,22 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 		rwg.Go(func() {
 			c := tc[t]
 			if c == nil {
-				log.Printf("tasks: skipping %v, reason: not configured\n", t)
+				logger.Infoc(ctx, "tasks: skipping %v, reason: not configured\n", t)
 				return
 			}
 			if !c.Enabled && !force {
-				log.Printf("tasks: skipping %v, reason: disabled\n", t)
+				logger.Infoc(ctx, "tasks: skipping %v, reason: disabled\n", t)
 				return
 			}
 			if !c.IsDue() {
 				if force {
-					log.Printf("tasks: running %v, reason: forced\n", t)
+					logger.Infoc(ctx, "tasks: running %v, reason: forced\n", t)
 				} else {
-					log.Printf("tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
+					logger.Infoc(ctx, "tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
 					return
 				}
 			} else {
-				log.Printf("tasks: running %v, reason: due at: %v\n", t, c.DueAt())
+				logger.Infoc(ctx, "tasks: running %v, reason: due at: %v\n", t, c.DueAt())
 			}
 
 			runner := taskRunners[t]

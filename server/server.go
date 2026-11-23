@@ -2,12 +2,9 @@ package server
 
 import (
 	"crypto/tls"
-	"log"
-	"log/slog"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
-	"os"
 	"time"
 
 	"github.com/go-chi/httplog/v3"
@@ -16,6 +13,7 @@ import (
 	"github.com/rabidaudio/api"
 	"github.com/rabidaudio/api/env"
 	"github.com/rabidaudio/inshrimpentation/database"
+	"github.com/rabidaudio/inshrimpentation/logger"
 )
 
 type RouteBuilder func(r chi.Router)
@@ -23,10 +21,12 @@ type RouteBuilder func(r chi.Router)
 func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
 	r := chi.NewRouter()
 
-	// attach db to context
+	l := logger.Logger()
+
+	// attach to context
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			ctx := database.WithDB(r.Context(), db)
+			ctx := logger.WithLogger(database.WithDB(r.Context(), db), l)
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	})
@@ -39,8 +39,7 @@ func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
 	s := chi.NewRouter()
 
 	// Logging middleware
-	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
-	s.Use(httplog.RequestLogger(logger, nil))
+	s.Use(httplog.RequestLogger(l, nil))
 
 	// reverse-proxy requests at /live/* to mediamtx
 	livestream(s, "/live", "https://localhost:8892/cam")
@@ -73,7 +72,6 @@ func livestream(mux *chi.Mux, path, upstreamurl string) {
 		panic(err)
 	}
 	proxy := httputil.NewSingleHostReverseProxy(upstream)
-	proxy.ErrorLog = log.Default()
 	proxy.Transport = &http.Transport{
 		TLSClientConfig: &tls.Config{
 			InsecureSkipVerify: true, // allow self-signed cert

@@ -2,11 +2,11 @@ package main
 
 import (
 	"context"
-	"log"
 	"os"
 	"time"
 
 	"github.com/rabidaudio/inshrimpentation/database"
+	"github.com/rabidaudio/inshrimpentation/logger"
 	"github.com/rabidaudio/inshrimpentation/tasks"
 	"go.yaml.in/yaml/v3"
 )
@@ -63,7 +63,7 @@ func configure(ctx context.Context, confpath string) error {
 			return err
 		}
 		for _, c := range confs {
-			log.Printf("[%v] every:%v enabled:%v opts:%+v\n", c.Type, c.Interval.String(), c.Enabled, c.Options)
+			logger.Infoc(ctx, "[%v] every:%v enabled:%v opts:%+v\n", c.Type, c.Interval.String(), c.Enabled, c.Options)
 		}
 
 		return nil

@@ -29,7 +29,12 @@ func GetMeasurements(w http.ResponseWriter, r *http.Request) {
 		api.RespondBadFormat(w, err)
 		return
 	}
-	mm, err := db.GetMeasurements(r.Context(), t, trange)
+	pr, err := getPageReq(r)
+	if err != nil {
+		api.RespondBadFormat(w, err)
+		return
+	}
+	mm, err := db.GetMeasurements(r.Context(), t, trange, pr)
 	if err != nil {
 		api.RespondError(w, err)
 		return
@@ -38,7 +43,6 @@ func GetMeasurements(w http.ResponseWriter, r *http.Request) {
 	if len(mm) == 0 {
 		status = "NOT_FOUND"
 	}
-	// TODO: support pagination
 	api.RespondPage(w, mm, nil, status)
 }
 
@@ -118,7 +122,7 @@ func getPageReq(r *http.Request) (*database.PageReq, error) {
 			return nil, fmt.Errorf("invalid query param `page`: %w", err)
 		}
 		if p < 0 {
-			return nil, fmt.Errorf("invalid query param `page`: must be postitive")
+			return nil, fmt.Errorf("invalid query param `page`: must be postitive", p)
 		}
 		pr.Offset = pr.Limit * int(p)
 	}
