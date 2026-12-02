@@ -501,10 +501,10 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "gerbers/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "algae-detector.step",
       "svg": "",
       "vrml": ""
     },
