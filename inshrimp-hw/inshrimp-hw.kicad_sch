@@ -4316,10 +4316,6 @@
 		(uuid "9002a22d-e189-4411-8447-cbd7bd669e66")
 	)
 	(no_connect
-		(at 46.99 36.83)
-		(uuid "9156e3fb-ad22-4cbd-ae8b-fc906800ad8a")
-	)
-	(no_connect
 		(at 67.31 105.41)
 		(uuid "91d141d7-aee2-478e-93e9-1e2e9a0c651a")
 	)
@@ -4330,10 +4326,6 @@
 	(no_connect
 		(at 133.35 102.87)
 		(uuid "a7b8b7f7-81be-4ccf-b484-b56c4f2ef627")
-	)
-	(no_connect
-		(at 46.99 39.37)
-		(uuid "b50fbedd-887f-43a1-80da-dddc0be61272")
 	)
 	(no_connect
 		(at 67.31 74.93)
@@ -4392,6 +4384,16 @@
 			(type default)
 		)
 		(uuid "0bce90cb-5da4-4e00-96a8-d2c8e7c594f7")
+	)
+	(wire
+		(pts
+			(xy 50.8 39.37) (xy 50.8 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c033c3d-8ccf-45a0-ac86-7d4bc8a5a5e2")
 	)
 	(wire
 		(pts
@@ -4552,6 +4554,16 @@
 			(type default)
 		)
 		(uuid "31344b18-05c5-4539-b341-b0c5a83932ae")
+	)
+	(wire
+		(pts
+			(xy 46.99 39.37) (xy 50.8 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32123d3c-146e-4bf1-9191-afa83c3c83c1")
 	)
 	(wire
 		(pts
@@ -4775,6 +4787,16 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 40.64) (xy 59.69 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6caad836-742f-4644-91ca-54e195c53a00")
+	)
+	(wire
+		(pts
 			(xy 133.35 82.55) (xy 142.24 82.55)
 		)
 		(stroke
@@ -4845,6 +4867,16 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 48.26) (xy 59.69 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77fb3963-2fcb-4047-bdad-072374a8362b")
+	)
+	(wire
+		(pts
 			(xy 267.97 119.38) (xy 255.27 119.38)
 		)
 		(stroke
@@ -4892,6 +4924,16 @@
 			(type default)
 		)
 		(uuid "8a3eda80-3b04-4cff-bfee-f675ed0fa5b0")
+	)
+	(wire
+		(pts
+			(xy 59.69 36.83) (xy 46.99 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d9e4553-6469-4958-b6bf-f059c129df33")
 	)
 	(wire
 		(pts
@@ -5222,6 +5264,16 @@
 			(type default)
 		)
 		(uuid "f9d1df6b-ed9a-4c56-b2b0-0d5f34e9f909")
+	)
+	(wire
+		(pts
+			(xy 50.8 48.26) (xy 50.8 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fddd2ca2-6ec0-4ff3-a660-a24c295dcd0c")
 	)
 	(wire
 		(pts
@@ -5785,6 +5837,72 @@
 			(project ""
 				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
 					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "11873454-09d7-43ea-9782-254f87ff01c7")
+		(property "Reference" "#PWR016"
+			(at 50.8 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 50.8 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 50.8 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cacb23fc-7f53-44c9-997c-5f9d94531fe0")
+		)
+		(instances
+			(project "inshrimp-hw"
+				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -7598,6 +7716,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 59.69 52.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8d446e9f-436b-4170-a12b-f9697fdd62d2")
+		(property "Reference" "#PWR017"
+			(at 59.69 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 59.69 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 59.69 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b49e1c92-c103-4fe9-bdcf-a2ca6188fc54")
+		)
+		(instances
+			(project "inshrimp-hw"
+				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 231.14 85.09 90)
 		(unit 1)
@@ -8808,6 +8992,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 50.8 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "daa798a8-879a-4b9a-85f7-6bb30955649b")
+		(property "Reference" "R7"
+			(at 53.34 43.1799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 53.34 45.7199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 49.022 44.45 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 50.8 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 50.8 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "597a17e1-36a2-4e14-95ba-a8755ec71dc8")
+		)
+		(pin "2"
+			(uuid "2afff6c4-dc7e-4072-a302-9b5c8452a7e7")
+		)
+		(instances
+			(project "inshrimp-hw"
+				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 144.78 20.32 0)
 		(unit 1)
@@ -8866,6 +9120,76 @@
 			(project "inshrimp-hw"
 				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
 					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 59.69 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e4547dfb-0a50-4024-8180-fea4378840a8")
+		(property "Reference" "R8"
+			(at 62.23 43.1799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "5.1k"
+			(at 62.23 45.7199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 57.912 44.45 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 59.69 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 59.69 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f0bc1724-2ff6-438b-ac06-cd9481c49df3")
+		)
+		(pin "2"
+			(uuid "aae40efc-4748-4e92-9efa-ec0f632cfbb6")
+		)
+		(instances
+			(project "inshrimp-hw"
+				(path "/320878f0-9206-4f54-87c4-94ccc95f6cfc"
+					(reference "R8")
 					(unit 1)
 				)
 			)
