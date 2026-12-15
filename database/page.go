@@ -7,7 +7,11 @@ type PageReq struct {
 	Offset int
 }
 
-func (pr PageReq) sqlQuery() string {
+func (pr *PageReq) sqlQuery() string {
+	if pr == nil {
+		return ""
+	}
+
 	if pr.Limit < 0 {
 		return ""
 	}

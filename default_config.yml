@@ -3,8 +3,9 @@ tasks:
     interval: 1h
     options:
       low_level: -1.5 # alert when the water has fallen an inch and a half
+      calibration: [2.328, 1.718] # the measured voltages at 0 and -4 inches
   temperature:
     interval: 15m
-    enabled: false
+    # enabled: false
   needs_cleaning:
     interval: 672h # 4 weeks: replace filters, trim plants, and if necessary change water

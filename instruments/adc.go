@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/rabidaudio/inshrimpentation/ads1015"
-	_ "periph.io/x/host/v3/rpi"
+	"github.com/rabidaudio/inshrimpentation/i2c"
 )
 
 // the full-scale resolution is set to +/- 4.096, at 12 bits
@@ -21,11 +21,15 @@ var (
 )
 
 func readAdc(channel channel, avgsamples int) (int16, error) {
-	adc, err := ads1015.Open()
+	i, err := i2c.Open(i2c.Bus1, i2c.Address(ads1015.DefaultAddress))
 	if err != nil {
 		return 0, err
 	}
+
+	adc := ads1015.ADC{Bus: i}
 	defer adc.Close()
+
+	// TODO: alert pin?
 
 	adc.Configure(
 		ads1015.Config(channel), // select channel

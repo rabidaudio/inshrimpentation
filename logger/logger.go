@@ -6,13 +6,20 @@ import (
 	"log/slog"
 	"os"
 
+	"github.com/rabidaudio/api/env"
 	sqldblogger "github.com/simukti/sqldb-logger"
 )
 
-var l = slog.New(slog.NewTextHandler(os.Stdout, nil))
+func Configure(verbose bool) {
+	level := slog.LevelWarn
+	if env.IsProd() || verbose {
+		level = slog.LevelInfo
+	}
+	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: level})))
+}
 
 func Logger() *slog.Logger {
-	return l
+	return slog.Default()
 }
 
 func WithLogger(ctx context.Context, l *slog.Logger) context.Context {
@@ -24,7 +31,7 @@ func GetLogger(ctx context.Context) *slog.Logger {
 }
 
 func Log(ctx context.Context, level slog.Level, msg string, args ...any) {
-	l.Log(ctx, level, fmt.Sprintf(msg, args...))
+	slog.Default().Log(ctx, level, fmt.Sprintf(msg, args...))
 }
 
 func Info(msg string, args ...any) {

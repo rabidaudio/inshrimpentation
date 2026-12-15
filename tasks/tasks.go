@@ -10,8 +10,13 @@ import (
 )
 
 func measureWaterLevel(ctx context.Context, opts any) ([]*database.Measurement, *database.Alert, error) {
+	pops, ok := opts.(database.WaterLevelOptions)
+	if !ok {
+		return nil, nil, fmt.Errorf("unable to parse opts: %v", opts)
+	}
+
 	t := time.Now()
-	v, err := instruments.WaterLevel()
+	v, err := instruments.WaterLevel(pops.Calibration)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -21,7 +26,7 @@ func measureWaterLevel(ctx context.Context, opts any) ([]*database.Measurement, 
 		Value: v,
 	}
 	var a *database.Alert
-	limit := opts.(database.WaterLevelOptions).LowLevel
+	limit := pops.LowLevel
 	if limit != 0 && v < float64(limit) {
 		a = &database.Alert{
 			Type:       string(MeasureWaterLevel),

@@ -1,7 +1,12 @@
 package instruments
 
+import "github.com/rabidaudio/api/env"
+
 // WaterLevel in inches
 func WaterLevel(calibration [2]float64) (float64, error) {
+	if !env.IsProd() {
+		return -1.5, nil // mock data
+	}
 	raw, err := readAdc(channel0, 4)
 	if err != nil {
 		return 0, err

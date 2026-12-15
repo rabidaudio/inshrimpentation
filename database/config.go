@@ -25,7 +25,8 @@ type Config struct {
 }
 
 type WaterLevelOptions struct {
-	LowLevel float32 `json:"low_level"`
+	LowLevel    float32    `json:"low_level"`
+	Calibration [2]float64 `json:"calibration"`
 }
 
 func (c *Config) DueAt() time.Time {

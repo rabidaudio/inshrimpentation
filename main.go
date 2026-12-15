@@ -10,9 +10,9 @@ import (
 	"os/signal"
 	"time"
 
+	"github.com/peergum/go-rpio/v5"
 	"github.com/rabidaudio/api/env"
 	"github.com/rabidaudio/inshrimpentation/database"
-	"github.com/rabidaudio/inshrimpentation/instruments"
 	"github.com/rabidaudio/inshrimpentation/logger"
 	"github.com/rabidaudio/inshrimpentation/server"
 	"github.com/rabidaudio/inshrimpentation/tasks"
@@ -27,7 +27,16 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
+	// TODO: add verbose flag
+	logger.Configure(false)
 	ctx = logger.WithLogger(ctx, logger.Logger())
+
+	if env.IsProd() {
+		if err := rpio.Open(); err != nil {
+			logger.Fatalc(ctx, "unable to connect to hardware: %v\n", err)
+		}
+		defer rpio.Close()
+	}
 
 	db, err := database.Init()
 	if err != nil {
@@ -142,23 +151,25 @@ func monitor(ctx context.Context) error {
 }
 
 func check(ctx context.Context) error {
-	logger.Infoc(ctx, "monitor: running tasks\n")
-	_, alerts, err := tasks.RunAllTasks(ctx, false)
+	fmt.Printf("monitor: running tasks\n")
+	_, alerts, err := tasks.Monitor(ctx)
 	if err != nil {
 		return err
 	}
 	for _, a := range alerts {
-		logger.Infoc(ctx, "alert: %v: %v\n", a.Type, a.Message)
+		fmt.Printf("alert: %v: %v\n", a.Type, a.Message)
 	}
 	return nil
 }
 
 func measure(ctx context.Context) {
-	mm, err := instruments.Measure(ctx)
+	mm, err := tasks.Measure(ctx)
 	if err != nil {
-		logger.Fatalc(ctx, "measure: %v\n", err)
+		fmt.Printf("measure: %v\n", err)
+		os.Exit(1)
 	}
+
 	for _, m := range mm {
-		logger.Infoc(ctx, "[%v] %v: %v\n", m.Time, m.Type, m.Formatted())
+		fmt.Printf("%v: %v\n", m.Type, m.Formatted())
 	}
 }

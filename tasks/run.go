@@ -11,11 +11,16 @@ import (
 	"golang.org/x/sync/errgroup"
 )
 
-func RunAllTasks(ctx context.Context, force bool) ([]*database.Measurement, []*database.Alert, error) {
-	return RunTasks(ctx, force, AllTasks()...)
+func Monitor(ctx context.Context) ([]*database.Measurement, []*database.Alert, error) {
+	return RunTasks(ctx, false, true, AllTasks()...)
 }
 
-func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measurement, []*database.Alert, error) {
+func Measure(ctx context.Context) ([]*database.Measurement, error) {
+	mm, _, err := RunTasks(ctx, true, false, MeasurementTasks()...)
+	return mm, err
+}
+
+func RunTasks(ctx context.Context, force bool, save bool, tasks ...Task) ([]*database.Measurement, []*database.Alert, error) {
 	db := database.GetDB(ctx)
 
 	configs, err := db.GetConfigs(ctx)
@@ -32,6 +37,7 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 	aac := make(chan *database.Alert, len(tasks))
 
 	tasksRun := map[Task]time.Time{}
+	var mapLock sync.Mutex
 
 	cwg, ectx := errgroup.WithContext(ctx)
 
@@ -75,6 +81,9 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 					Message: fmt.Errorf("task failed [%v]: %w", t, err).Error(),
 				}
 			}
+			mapLock.Lock()
+			defer mapLock.Unlock()
+
 			tasksRun[t] = time.Now()
 		})
 	}
@@ -85,9 +94,11 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 	cwg.Go(func() error {
 		for m := range mmc {
 			mm = append(mm, m)
-			err := db.Record(ectx, m)
-			if err != nil {
-				return err
+			if save {
+				err := db.Record(ectx, m)
+				if err != nil {
+					return err
+				}
 			}
 		}
 		return nil
@@ -95,9 +106,11 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 	cwg.Go(func() error {
 		for a := range aac {
 			aa = append(aa, a)
-			err := db.AddAlert(ectx, a)
-			if err != nil {
-				return err
+			if save {
+				err := db.AddAlert(ectx, a)
+				if err != nil {
+					return err
+				}
 			}
 		}
 		return nil
@@ -109,9 +122,11 @@ func RunTasks(ctx context.Context, force bool, tasks ...Task) ([]*database.Measu
 		close(mmc)
 		close(aac)
 
-		for t, at := range tasksRun {
-			if err = db.TrackRun(ectx, string(t), at); err != nil {
-				return err
+		if save {
+			for t, at := range tasksRun {
+				if err = db.TrackRun(ectx, string(t), at); err != nil {
+					return err
+				}
 			}
 		}
 		return nil

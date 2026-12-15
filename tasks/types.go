@@ -32,3 +32,11 @@ var taskRunners = map[Task]taskRunner{
 func AllTasks() []Task {
 	return slices.Collect(maps.Keys(taskRunners))
 }
+
+func MeasurementTasks() []Task {
+	return []Task{
+		MeasureWaterLevel,
+		MeasureTemperature,
+		// MeasureBrightness, MeasureAlgae
+	}
+}
