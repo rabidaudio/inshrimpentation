@@ -1,6 +1,7 @@
 package database
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -55,7 +56,9 @@ func (db *DB) GetConfigs(ctx context.Context) ([]*Config, error) {
 		}
 		if ot, ok := optionsTypes[string(c.Type)]; ok {
 			v := reflect.New(ot)
-			if err = json.Unmarshal([]byte(optionsJson), v.Interface()); err != nil {
+			d := json.NewDecoder(bytes.NewBuffer([]byte(optionsJson)))
+			d.DisallowUnknownFields()
+			if err = d.Decode(v.Interface()); err != nil {
 				return nil, fmt.Errorf("db: query configs: parse json [%v] %w", optionsJson, err)
 			}
 			c.Options = reflect.Indirect(v).Interface()

@@ -6,22 +6,13 @@ tasks:
       calibration: [2.328, 1.718] # the measured voltages at 0 and -4 inches
   temperature:
     interval: 15m
-    # enabled: false
+    enabled: false
   needs_cleaning:
     interval: 672h # 4 weeks: replace filters, trim plants, and if necessary change water
-  lighting:
-    # dawn
-    - at: 10h # 10am
-      transition: 1h
-      easing: linear
-      levels:
-        blue: 100%
-        white: 100%
-    # evening
-    - at: 20h # 10pm
-      transition: 1h
-      easing: linear
-      inverted: true
-      levels: 
-        blue: 20%
-        white: 0%
+  ambient_lighting:
+    interval: 1m
+    options:
+      scale_factor: 0.2 # scale the peak irradance of 1KW/m^2 by 20% since the peak output of the light is 140W/m^2
+      min_levels:
+        white: 0
+        blue: 0.1 # always keep some blue light on so we can see the shrimps

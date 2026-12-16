@@ -122,7 +122,7 @@ func getPageReq(r *http.Request) (*database.PageReq, error) {
 			return nil, fmt.Errorf("invalid query param `page`: %w", err)
 		}
 		if p < 0 {
-			return nil, fmt.Errorf("invalid query param `page`: must be postitive", p)
+			return nil, fmt.Errorf("invalid query param `page`: must be postitive (was %v)", p)
 		}
 		pr.Offset = pr.Limit * int(p)
 	}

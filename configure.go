@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"time"
 
@@ -56,6 +57,11 @@ func configure(ctx context.Context, confpath string) error {
 			if err = db.SetConfigOptions(ctx, string(t), tc.Options); err != nil {
 				return err
 			}
+			delete(config.Tasks, t) // remove from map so we know it's handled
+		}
+
+		for k, _ := range config.Tasks {
+			return fmt.Errorf("unknown task configuration: %v", k)
 		}
 
 		confs, err := db.GetConfigs(ctx)

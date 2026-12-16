@@ -28,6 +28,7 @@ var taskRunners = map[Task]taskRunner{
 	MeasureWaterLevel:  measureWaterLevel,
 	MeasureTemperature: measureTemperature,
 	NeedsCleaning:      needsCleaning,
+	AmbientLighting:    setAmbientLighting,
 }
 
 func AllTasks() []Task {
