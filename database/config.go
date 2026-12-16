@@ -9,8 +9,10 @@ import (
 	"time"
 )
 
-var optionsTypes = map[string]reflect.Type{
-	string(WaterLevel): reflect.TypeOf(WaterLevelOptions{}),
+var optionsTypes = map[string]reflect.Type{}
+
+func RegisterOptionType(k string, v reflect.Type) {
+	optionsTypes[k] = v
 }
 
 var defaultTime = time.UnixMicro(0)
@@ -22,11 +24,6 @@ type Config struct {
 	LastCompleted time.Time
 	Enabled       bool
 	Options       any
-}
-
-type WaterLevelOptions struct {
-	LowLevel    float32    `json:"low_level"`
-	Calibration [2]float64 `json:"calibration"`
 }
 
 func (c *Config) DueAt() time.Time {

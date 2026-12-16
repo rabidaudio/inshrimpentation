@@ -18,7 +18,8 @@ const (
 	// MeasureAlgae
 	//
 
-	NeedsCleaning Task = "needs_cleaning"
+	NeedsCleaning   Task = "needs_cleaning"
+	AmbientLighting Task = "ambient_lighting"
 )
 
 type taskRunner func(ctx context.Context, opts any) ([]*database.Measurement, *database.Alert, error)

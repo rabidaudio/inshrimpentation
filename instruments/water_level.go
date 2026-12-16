@@ -1,6 +1,8 @@
 package instruments
 
-import "github.com/rabidaudio/api/env"
+import (
+	"github.com/rabidaudio/api/env"
+)
 
 // WaterLevel in inches
 func WaterLevel(calibration [2]float64) (float64, error) {

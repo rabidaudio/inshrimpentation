@@ -9,23 +9,23 @@ import (
 
 const frequency = math.MaxUint16
 
-type Level uint16
+type LightLevel uint16
 
-const LevelOn Level = math.MaxUint16
-const LevelOff Level = 0
+const LevelOn LightLevel = math.MaxUint16
+const LevelOff LightLevel = 0
 
-type Levels struct {
-	White, Blue Level
+type LightLevels struct {
+	White, Blue LightLevel
 }
 
-func FloatToLevel(f float32) Level {
+func FloatToLevel(f float64) LightLevel {
 	if f < 0 {
 		f = 0
 	}
 	if f > 1.0 {
 		f = 1.0
 	}
-	return Level(f * float32(LevelOn))
+	return LightLevel(f * float64(LevelOn))
 }
 
 var lightsInstance = Lighting{
@@ -43,14 +43,14 @@ func Lights() *Lighting {
 
 type light struct {
 	pin   rpio.Pin
-	level Level
+	level LightLevel
 }
 
-func (l *light) GetLevel() Level {
+func (l *light) GetLevel() LightLevel {
 	return l.level
 }
 
-func (l *light) SetLevel(level Level) error {
+func (l *light) SetLevel(level LightLevel) error {
 	if level == l.level {
 		return nil
 	}
@@ -66,14 +66,14 @@ type Lighting struct {
 	white, blue light
 }
 
-func (l *Lighting) GetLevels() (Levels, error) {
+func (l *Lighting) GetLevels() (LightLevels, error) {
 	if err := l.init(); err != nil {
-		return Levels{}, err
+		return LightLevels{}, err
 	}
-	return Levels{White: l.white.level, Blue: l.blue.level}, nil
+	return LightLevels{White: l.white.level, Blue: l.blue.level}, nil
 }
 
-func (l *Lighting) SetLevels(levels Levels, holdLock bool) error {
+func (l *Lighting) SetLevels(levels LightLevels, holdLock bool) error {
 	if err := l.init(); err != nil {
 		return err
 	}
@@ -105,7 +105,7 @@ func (l *Lighting) init() error {
 	return nil
 }
 
-func (l *Lighting) set(w, b Level) error {
+func (l *Lighting) set(w, b LightLevel) error {
 	if err := l.white.SetLevel(w); err != nil {
 		return err
 	}

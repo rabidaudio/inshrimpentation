@@ -3,14 +3,24 @@ package tasks
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"time"
 
 	"github.com/rabidaudio/inshrimpentation/database"
 	"github.com/rabidaudio/inshrimpentation/instruments"
 )
 
+type WaterLevelOptions struct {
+	LowLevel    float32    `json:"low_level" yaml:"low_level"`
+	Calibration [2]float64 `json:"calibration" yaml:"calibration"`
+}
+
+func init() {
+	database.RegisterOptionType(string(database.WaterLevel), reflect.TypeOf(WaterLevelOptions{}))
+}
+
 func measureWaterLevel(ctx context.Context, opts any) ([]*database.Measurement, *database.Alert, error) {
-	pops, ok := opts.(database.WaterLevelOptions)
+	pops, ok := opts.(WaterLevelOptions)
 	if !ok {
 		return nil, nil, fmt.Errorf("unable to parse opts: %v", opts)
 	}

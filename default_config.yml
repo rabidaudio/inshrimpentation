@@ -9,3 +9,19 @@ tasks:
     # enabled: false
   needs_cleaning:
     interval: 672h # 4 weeks: replace filters, trim plants, and if necessary change water
+  lighting:
+    # dawn
+    - at: 10h # 10am
+      transition: 1h
+      easing: linear
+      levels:
+        blue: 100%
+        white: 100%
+    # evening
+    - at: 20h # 10pm
+      transition: 1h
+      easing: linear
+      inverted: true
+      levels: 
+        blue: 20%
+        white: 0%
