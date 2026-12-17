@@ -59,7 +59,7 @@
     "ssh_key": ""
   },
   "meta": {
-    "filename": "inshrimp-hw.kicad_prl",
+    "filename": "shrimp-hat.kicad_prl",
     "version": 5
   },
   "net_inspector_panel": {

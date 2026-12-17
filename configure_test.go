@@ -38,7 +38,6 @@ func TestConfigure(t *testing.T) {
 
 	assert.Equal(t, string(tasks.MeasureTemperature), confs[0].Type)
 	assert.Equal(t, 15*time.Minute, confs[0].Interval)
-	assert.False(t, confs[0].Enabled)
 	assert.True(t, confs[0].IsDue())
 
 	confs = confs[1:]

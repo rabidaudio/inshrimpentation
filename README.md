@@ -1,4 +1,7 @@
-Shrimp tank monitoring
+# Shrimp tank monitoring
+
+
+
 
 1. Hardware interface for measuring data
 2. Web server for viewing data and configuring
@@ -54,7 +57,7 @@ https://cad.onshape.com/documents/8f74ccdbefb985152d23f960/w/87353d4eeef811a2b80
 https://cad.onshape.com/documents/ee3d3909877d35e60d57e924/w/06cd44b38871bc330d93a5dd/e/83ec4d3427625f7def0afdcf
 
 
-
+https://pinout.xyz/pinout/
 breakglass
 ```bash
 scp default_config.yml shrimp:/perm/home/inshrimpentation/default_config.yml

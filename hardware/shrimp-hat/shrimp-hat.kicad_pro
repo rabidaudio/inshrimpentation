@@ -466,7 +466,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "inshrimp-hw.kicad_pro",
+    "filename": "shrimp-hat.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -505,7 +505,7 @@
       "plot": "gerbers/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "inshrimp-hw.step",
+      "step": "shrimp-hat.step",
       "svg": "",
       "vrml": ""
     },

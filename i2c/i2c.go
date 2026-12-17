@@ -41,11 +41,11 @@ func (e I2CError) Error() string {
 	switch e {
 	case i2cErrorNACK:
 		return "Received a NACK"
-	case 1 << 2:
+	case i2cErrorClockStretchTimeout:
 		return "Received Clock Stretch Timeout"
-	case 1 << 3:
+	case i2cErrorData:
 		return "Not all data is sent / received"
-	case 1 << 4:
+	case i2cErrorTimeout:
 		return "Time out occurred during sending"
 	default:
 		return fmt.Sprintf("unknown error: %v", int(e))
