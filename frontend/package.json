@@ -27,6 +27,7 @@
     "chartjs-plugin-autocolors": "^0.5.2",
     "deepmerge-ts": "^8.0.2",
     "geo-bootstrap": "github:divshot/geo-bootstrap",
-    "moment": "^2.31.0"
+    "moment": "^2.31.0",
+    "sv-router": "^0.20.0"
   }
 }
