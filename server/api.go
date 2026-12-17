@@ -12,8 +12,21 @@ import (
 )
 
 func apiBuilder(r chi.Router) {
+	r.Get("/measurements/live", GetLiveMeasurements)
 	r.Get("/measurements", GetMeasurements)
 	r.Get("/alerts", GetAlerts)
+}
+
+func GetLiveMeasurements(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	mfn := ctx.Value("MeasureFn").(MeasureFn)
+
+	mm, err := mfn(ctx)
+	if err != nil {
+		api.RespondBadFormat(w, err)
+		return
+	}
+	api.RespondPage(w, mm, nil, "READ")
 }
 
 func GetMeasurements(w http.ResponseWriter, r *http.Request) {

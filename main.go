@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -18,6 +19,10 @@ import (
 )
 
 func main() {
+	verbose := flag.Bool("v", false, "enable verbose logs")
+	flag.Parse()
+	fmt.Printf("verbose=%v\n", *verbose)
+
 	var cmd string
 	if len(os.Args) >= 2 {
 		cmd = os.Args[1]
@@ -26,8 +31,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
-	// TODO: add verbose flag
-	logger.Configure(false)
+	logger.Configure(*verbose)
 	ctx = logger.WithLogger(ctx, logger.Logger())
 
 	if env.IsProd() {
@@ -93,7 +97,12 @@ func serve(ctx context.Context) {
 	}
 
 	db := database.GetDB(ctx)
-	app := server.NewServer(db, assets)
+	opts := server.ServerArgs{
+		DB:        db,
+		AssetSrc:  assets,
+		MeasureFn: Measure,
+	}
+	app := server.NewServer(&opts)
 
 	port := os.Getenv("PORT")
 	if port == "" {

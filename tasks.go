@@ -58,6 +58,7 @@ func Measure(ctx context.Context) ([]*database.Measurement, error) {
 }
 
 func RunTasks(ctx context.Context, force bool, save bool, tasks ...Task) ([]*database.Measurement, []*database.Alert, error) {
+	logger.Debugc(ctx, "running tasks force=%v save=%v %v\n", force, save, tasks)
 	db := database.GetDB(ctx)
 
 	configs, err := db.GetConfigs(ctx)
@@ -87,17 +88,14 @@ func RunTasks(ctx context.Context, force bool, save bool, tasks ...Task) ([]*dat
 				logger.Debugc(ctx, "tasks: skipping %v, reason: not configured\n", t)
 				return
 			}
-			if !c.Enabled && !force {
+			if force {
+				logger.Debugc(ctx, "tasks: running %v, reason: forced\n", t)
+			} else if !c.Enabled {
 				logger.Debugc(ctx, "tasks: skipping %v, reason: disabled\n", t)
 				return
-			}
-			if !c.IsDue() {
-				if force {
-					logger.Debugc(ctx, "tasks: running %v, reason: forced\n", t)
-				} else {
-					logger.Debugc(ctx, "tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
-					return
-				}
+			} else if !c.IsDue() {
+				logger.Debugc(ctx, "tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
+				return
 			} else {
 				logger.Infoc(ctx, "tasks: running %v, reason: due at: %v\n", t, c.DueAt())
 			}

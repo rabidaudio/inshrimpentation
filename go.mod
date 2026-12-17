@@ -7,7 +7,7 @@ require (
 	github.com/go-chi/httplog/v3 v3.5.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
 	github.com/peergum/go-rpio/v5 v5.0.3
-	github.com/rabidaudio/api v0.0.0-20261117013253-4b9a96ce54e7
+	github.com/rabidaudio/api v0.0.0-20261217180115-ce943460c6de
 	github.com/simukti/sqldb-logger v0.0.0-20230108155151-646c1a075551
 	github.com/stretchr/testify v1.12.1
 	go.yaml.in/yaml/v3 v3.0.6

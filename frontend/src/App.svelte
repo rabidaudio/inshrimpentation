@@ -1,6 +1,8 @@
 <script>
-    import Chart from "./components/Chart.svelte";
-    import MeasurementChart from "./components/MeasurementChart.svelte";
+    import Chart from "./components/Chart.svelte"
+    import MeasurementChart from "./components/MeasurementChart.svelte"
+    import Measurements from "./components/LiveMeasurements.svelte"
+    import LiveMeasurements from "./components/LiveMeasurements.svelte"
 
 </script>
 
@@ -16,14 +18,8 @@
 </section>
 
 <section>
-  <table class="table" style="max-width: 400px;">
-    <tbody>
-        <tr>
-        <td>Temperature:</td>
-        <td>20C (68F)</td>
-      </tr>
-    </tbody>
-  </table>
+  <h3>Live Readings</h3>
+  <LiveMeasurements />
 </section>
 
 <section>

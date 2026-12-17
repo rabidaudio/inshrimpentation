@@ -1,6 +1,6 @@
 <script>
     import * as api from '../api'   
-    import Chart from './Chart.svelte';
+    import Chart from './Chart.svelte'
 
     let { type, start = null, end = null } = $props()
 

@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"crypto/tls"
 	"net/http"
 	"net/http/httputil"
@@ -18,7 +19,15 @@ import (
 
 type RouteBuilder func(r chi.Router)
 
-func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
+type MeasureFn func(ctx context.Context) ([]*database.Measurement, error)
+
+type ServerArgs struct {
+	DB        *database.DB
+	AssetSrc  AssetHost
+	MeasureFn MeasureFn
+}
+
+func NewServer(args *ServerArgs) http.Handler {
 	r := chi.NewRouter()
 
 	l := logger.Logger()
@@ -26,7 +35,10 @@ func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
 	// attach to context
 	r.Use(func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			ctx := logger.WithLogger(database.WithDB(r.Context(), db), l)
+			ctx := r.Context()
+			ctx = database.WithDB(ctx, args.DB)
+			ctx = logger.WithLogger(ctx, l)
+			ctx = context.WithValue(ctx, "MeasureFn", args.MeasureFn)
 			next.ServeHTTP(w, r.WithContext(ctx))
 		})
 	})
@@ -48,7 +60,7 @@ func NewServer(db *database.DB, assetSrc AssetHost) http.Handler {
 	s.Mount("/api", r)
 
 	// serve static files from dist outside of /api path
-	s.Mount("/", assetSrc)
+	s.Mount("/", args.AssetSrc)
 
 	return s
 }
