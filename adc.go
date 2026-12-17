@@ -1,4 +1,4 @@
-package instruments
+package main
 
 import (
 	"math"

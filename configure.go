@@ -8,12 +8,11 @@ import (
 
 	"github.com/rabidaudio/inshrimpentation/database"
 	"github.com/rabidaudio/inshrimpentation/logger"
-	"github.com/rabidaudio/inshrimpentation/tasks"
 	"go.yaml.in/yaml/v3"
 )
 
 type ConfigFile struct {
-	Tasks map[tasks.Task]TaskConfig `yaml:"tasks"`
+	Tasks map[Task]TaskConfig `yaml:"tasks"`
 }
 
 type TaskConfig struct {
@@ -38,7 +37,7 @@ func configure(ctx context.Context, confpath string) error {
 	}
 
 	return db.InTx(ctx, nil, func(db *database.DB) error {
-		for _, t := range tasks.AllTasks() {
+		for _, t := range AllTasks() {
 			tc, ok := config.Tasks[t]
 			if !ok {
 				// if it wasn't defined in the configuration file, disable it

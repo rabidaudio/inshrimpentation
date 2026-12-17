@@ -15,7 +15,6 @@ import (
 	"github.com/rabidaudio/inshrimpentation/database"
 	"github.com/rabidaudio/inshrimpentation/logger"
 	"github.com/rabidaudio/inshrimpentation/server"
-	"github.com/rabidaudio/inshrimpentation/tasks"
 )
 
 func main() {
@@ -169,7 +168,7 @@ func monitor(ctx context.Context) error {
 
 func check(ctx context.Context) error {
 	fmt.Printf("monitor: running tasks\n")
-	_, alerts, err := tasks.Monitor(ctx)
+	_, alerts, err := Monitor(ctx)
 	if err != nil {
 		return err
 	}
@@ -180,7 +179,7 @@ func check(ctx context.Context) error {
 }
 
 func measure(ctx context.Context) {
-	mm, err := tasks.Measure(ctx)
+	mm, err := Measure(ctx)
 	if err != nil {
 		fmt.Printf("measure: %v\n", err)
 		os.Exit(1)

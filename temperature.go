@@ -1,4 +1,4 @@
-package tasks
+package main
 
 import (
 	"context"
@@ -6,8 +6,10 @@ import (
 	"reflect"
 	"time"
 
+	"github.com/rabidaudio/api/env"
 	"github.com/rabidaudio/inshrimpentation/database"
-	"github.com/rabidaudio/inshrimpentation/instruments"
+	"github.com/rabidaudio/inshrimpentation/ds18b20"
+	"github.com/rabidaudio/inshrimpentation/logger"
 )
 
 type TemperatureConfig struct {
@@ -25,7 +27,7 @@ func measureTemperature(ctx context.Context, opts any) ([]*database.Measurement,
 	}
 
 	t := time.Now()
-	v, err := instruments.Temperature()
+	v, err := Temperature()
 	if err != nil {
 		return nil, nil, err
 	}
@@ -45,4 +47,25 @@ func measureTemperature(ctx context.Context, opts any) ([]*database.Measurement,
 		}
 	}
 	return []*database.Measurement{&m}, a, nil
+}
+
+// Temperature connects to the DS18B20 via 1-wire
+// protocol and returns a temperature in Celsius
+// with a resolution of 12-bits (0.0625C steps).
+func Temperature() (float64, error) {
+	if !env.IsProd() {
+		return 20.1, nil // mock data
+	}
+
+	sensors, err := ds18b20.List()
+	if err != nil {
+		return 0, err
+	}
+	if len(sensors) == 0 {
+		return 0, fmt.Errorf("no temperature sensor detected")
+	}
+	if len(sensors) > 1 {
+		logger.Warn("more than one temp sensor found. using %v\n", sensors[0])
+	}
+	return sensors[0].Read()
 }
