@@ -27,7 +27,7 @@ func List() ([]Sensor, error) {
 	}
 	res := make([]Sensor, len(matches))
 	for i, m := range matches {
-		res[i] = Sensor(filepath.Base(m))
+		res[i] = Sensor(m)
 	}
 	return res, nil
 }

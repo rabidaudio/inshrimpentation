@@ -47,26 +47,3 @@ func measureWaterLevel(ctx context.Context, opts any) ([]*database.Measurement, 
 	}
 	return []*database.Measurement{&m}, a, nil
 }
-
-func measureTemperature(ctx context.Context, opts any) ([]*database.Measurement, *database.Alert, error) {
-	t := time.Now()
-	v, err := instruments.Temperature()
-	if err != nil {
-		return nil, nil, err
-	}
-	m := database.Measurement{
-		Time:  t,
-		Type:  database.Temperature,
-		Value: v,
-	}
-	return []*database.Measurement{&m}, nil, nil
-}
-
-func needsCleaning(ctx context.Context, opts any) ([]*database.Measurement, *database.Alert, error) {
-	return nil, &database.Alert{
-		Type:       string(NeedsCleaning),
-		Time:       time.Now(),
-		Suppressed: false,
-		Message:    "It's time to clean the tank",
-	}, nil
-}

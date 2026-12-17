@@ -34,12 +34,28 @@ func Log(ctx context.Context, level slog.Level, msg string, args ...any) {
 	slog.Default().Log(ctx, level, fmt.Sprintf(msg, args...))
 }
 
+func Warn(msg string, args ...any) {
+	Log(nil, slog.LevelWarn, msg, args...)
+}
+
+func Warnc(ctx context.Context, msg string, args ...any) {
+	Log(ctx, slog.LevelWarn, msg, args...)
+}
+
 func Info(msg string, args ...any) {
 	Log(nil, slog.LevelInfo, msg, args...)
 }
 
 func Infoc(ctx context.Context, msg string, args ...any) {
 	Log(ctx, slog.LevelInfo, msg, args...)
+}
+
+func Debug(msg string, args ...any) {
+	Log(nil, slog.LevelDebug, msg, args...)
+}
+
+func Debugc(ctx context.Context, msg string, args ...any) {
+	Log(ctx, slog.LevelDebug, msg, args...)
 }
 
 func Fatal(msg string, args ...any) {

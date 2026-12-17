@@ -5,6 +5,7 @@ import (
 
 	"github.com/rabidaudio/api/env"
 	"github.com/rabidaudio/inshrimpentation/ds18b20"
+	"github.com/rabidaudio/inshrimpentation/logger"
 )
 
 // Temperature connects to the DS18B20 via 1-wire
@@ -21,6 +22,9 @@ func Temperature() (float64, error) {
 	}
 	if len(sensors) == 0 {
 		return 0, fmt.Errorf("no temperature sensor detected")
+	}
+	if len(sensors) > 1 {
+		logger.Warn("more than one temp sensor found. using %v\n", sensors[0])
 	}
 	return sensors[0].Read()
 }

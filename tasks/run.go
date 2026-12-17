@@ -47,18 +47,18 @@ func RunTasks(ctx context.Context, force bool, save bool, tasks ...Task) ([]*dat
 		rwg.Go(func() {
 			c := tc[t]
 			if c == nil {
-				logger.Infoc(ctx, "tasks: skipping %v, reason: not configured\n", t)
+				logger.Debugc(ctx, "tasks: skipping %v, reason: not configured\n", t)
 				return
 			}
 			if !c.Enabled && !force {
-				logger.Infoc(ctx, "tasks: skipping %v, reason: disabled\n", t)
+				logger.Debugc(ctx, "tasks: skipping %v, reason: disabled\n", t)
 				return
 			}
 			if !c.IsDue() {
 				if force {
-					logger.Infoc(ctx, "tasks: running %v, reason: forced\n", t)
+					logger.Debugc(ctx, "tasks: running %v, reason: forced\n", t)
 				} else {
-					logger.Infoc(ctx, "tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
+					logger.Debugc(ctx, "tasks: skipping %v, reason: due in: %v\n", t, c.DueIn())
 					return
 				}
 			} else {

@@ -6,7 +6,8 @@ tasks:
       calibration: [2.328, 1.718] # the measured voltages at 0 and -4 inches
   temperature:
     interval: 15m
-    enabled: false
+    options:
+      alert_range: [20, 24]
   needs_cleaning:
     interval: 672h # 4 weeks: replace filters, trim plants, and if necessary change water
   ambient_lighting:

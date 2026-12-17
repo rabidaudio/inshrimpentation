@@ -142,22 +142,28 @@ func serve(ctx context.Context) {
 // periodically check the status of the tank
 func monitor(ctx context.Context) error {
 	db := database.GetDB(ctx)
-	confs, err := db.GetConfigs(ctx)
-	if err != nil {
-		return err
-	}
-	interval := 1 * time.Hour
-	for _, conf := range confs {
-		if conf.Interval < interval {
-			interval = conf.Interval
-		}
-	}
-
-	logger.Infoc(ctx, "monitor: starting at interval %v\n", interval)
-	timer := time.NewTicker(interval)
 	for {
-		check(ctx)
-		<-timer.C
+		err := check(ctx)
+		if err != nil {
+			return err
+		}
+
+		confs, err := db.GetConfigs(ctx)
+		if err != nil {
+			return err
+		}
+		interval := 15 * time.Minute
+
+		for _, conf := range confs {
+			if conf.Enabled && conf.DueIn() < interval {
+				interval = conf.DueIn()
+			}
+		}
+
+		// sleep until the next task is due
+		if interval > 0 {
+			time.Sleep(interval + 100*time.Millisecond)
+		}
 	}
 }
 
