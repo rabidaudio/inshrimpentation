@@ -1,3 +1,7 @@
 .center {
   text-align: center;
 }
+
+section {
+  margin: 2em 0;
+}

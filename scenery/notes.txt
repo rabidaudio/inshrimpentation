@@ -1,0 +1,15 @@
+standard movie poster size: 27x40 in
+1:64 scale -- 10.7156 x 15.885
+
+
+minimum sticker size: 1 in height (25.4mm)
+thus we need 25/15x bigger canvas
+
+
+
+tank width: 220mm
+native os 8 resolution 640x480
+scaled hight 165mm
+
+max print width: 210mm (157.5)
+

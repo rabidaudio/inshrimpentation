@@ -6,7 +6,6 @@ Shrimp tank monitoring
 
 
 https://pkg.go.dev/github.com/blackjack/webcam
-https://periph.io/project/design/
 Live stream is handled out-of-band using mediamtx
 https://mediamtx.org/docs/read/web-browsers#embed-in-a-website
 
@@ -53,3 +52,12 @@ Brightness:
 
 https://cad.onshape.com/documents/8f74ccdbefb985152d23f960/w/87353d4eeef811a2b8056367/e/cb90858fdb4eb002a92e8198
 https://cad.onshape.com/documents/ee3d3909877d35e60d57e924/w/06cd44b38871bc330d93a5dd/e/83ec4d3427625f7def0afdcf
+
+
+
+breakglass
+```bash
+scp default_config.yml shrimp:/perm/home/inshrimpentation/default_config.yml
+ssh shrimp
+APP_ENV=production HOME=/perm/home/inshrimpentation /user/inshrimpentation configure /perm/home/inshrimpentation/default_config.yml
+```
