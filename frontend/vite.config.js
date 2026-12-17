@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [svelte()],
   css: {
     lightningcss: {
-      errorRecovery: true      
+      errorRecovery: true
     }
   }
 })

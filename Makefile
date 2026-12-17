@@ -8,7 +8,11 @@ assets:
 update:
 	./bin/gok.sh update
 
-test:
+test: lint
 	go test ./...
 
-.PHONY: update assets test
+lint:
+	cd frontend && npm run lint
+	go vet ./...
+
+.PHONY: update assets test lint

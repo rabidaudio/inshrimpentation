@@ -6,10 +6,18 @@
   "scripts": {
     "dev": "vite --port 8888 --strictPort",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/node": "^24",
+    "eslint": "^10.15.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.14.0",
+    "neostandard": "^0.14.2",
     "svelte": "^5.57.3",
     "vite": "^8.3.6"
   },

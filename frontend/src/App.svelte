@@ -1,7 +1,5 @@
 <script>
-    import Chart from "./components/Chart.svelte"
     import MeasurementChart from "./components/MeasurementChart.svelte"
-    import Measurements from "./components/LiveMeasurements.svelte"
     import LiveMeasurements from "./components/LiveMeasurements.svelte"
 
 </script>

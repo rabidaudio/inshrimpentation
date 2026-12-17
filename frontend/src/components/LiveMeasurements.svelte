@@ -39,7 +39,7 @@
 
 <table class="table" style="max-width: 400px;">
     <tbody>
-        {#each measurements as [k, v]}
+        {#each measurements as [k, v] (k)}
             <tr>
                 <td>{k}</td>
                 <td>{v}</td>

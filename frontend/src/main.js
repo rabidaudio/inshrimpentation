@@ -1,5 +1,5 @@
 import { mount } from 'svelte'
-import "geo-bootstrap/swatch/bootstrap.css"
+import 'geo-bootstrap/swatch/bootstrap.css'
 import './app.css'
 import App from './App.svelte'
 

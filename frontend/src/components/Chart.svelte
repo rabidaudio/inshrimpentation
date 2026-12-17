@@ -1,11 +1,10 @@
 <script>
-import { onMount } from 'svelte'
 import Chart from 'chart.js/auto'
 import autocolors from 'chartjs-plugin-autocolors'
 import 'chartjs-adapter-moment'
 import { deepmerge } from "deepmerge-ts"
 
-import { Colors, SansFontFamily, getNextThemeColor } from '../theme'
+import { SansFontFamily, getNextThemeColor } from '../theme'
 
 Chart.defaults.font.family = SansFontFamily
 
@@ -50,9 +49,7 @@ let chartOpts = $derived(
   }
 )
 
-onMount(() => {
-    const chart = new Chart(ctx, chartOpts)
-})
+$effect(() => new Chart(ctx, chartOpts))
 </script>
 
 <style>
