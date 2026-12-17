@@ -23,7 +23,7 @@ func TestConfigure(t *testing.T) {
 	assert.Equal(t, 4, len(confs))
 
 	assert.Equal(t, string(tasks.AmbientLighting), confs[0].Type)
-	assert.Equal(t, time.Minute, confs[0].Interval)
+	assert.Equal(t, 15*time.Second, confs[0].Interval)
 	assert.True(t, confs[0].Enabled)
 	assert.True(t, confs[0].IsDue())
 

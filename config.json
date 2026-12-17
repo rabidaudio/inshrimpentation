@@ -1,65 +1,74 @@
 {
-    "Hostname": "shrimp",
-    "Update": {
-        "HTTPPassword": "..."
+  "Hostname": "shrimp",
+  "Update": {
+    "HTTPPassword": "..."
+  },
+  "Packages": [
+    "github.com/gokrazy/fbstatus",
+    "github.com/gokrazy/serial-busybox",
+    "github.com/gokrazy/breakglass",
+    "github.com/gokrazy/wifi",
+    "github.com/gokrazy/mkfs",
+    "github.com/AlexxIT/go2rtc",
+    "github.com/rabidaudio/inshrimpentation"
+  ],
+  "PackageConfig": {
+    "github.com/AlexxIT/go2rtc": {
+      "ExtraFilePaths": {
+        "/go2rtc/go2rtc.yaml": "go2rtc.yaml"
+      },
+      "CommandLineFlags": [
+        "--config",
+        "/go2rtc/go2rtc.yaml"
+      ]
     },
-    "Environment": [],
-    "Packages": [
-        "github.com/gokrazy/fbstatus",
-        "github.com/gokrazy/serial-busybox",
-        "github.com/gokrazy/breakglass",
-        "github.com/gokrazy/wifi",
-        "github.com/rabidaudio/inshrimpentation",
-        "github.com/gokrazy/mkfs",
-        "github.com/AlexxIT/go2rtc"
-    ],
-    "PackageConfig": {
-        "github.com/gokrazy/breakglass": {
-            "ExtraFilePaths": {
-                "/etc/breakglass.authorized_keys": "breakglass.authorized_keys"
-            },
-            "CommandLineFlags": [
-                "-authorized_keys=/etc/breakglass.authorized_keys"
-            ]
-        },
-        "github.com/gokrazy/gokrazy/cmd/dhcp": {
-            "ExtraFilePaths": {
-                "/etc/gokrazy/static-dhcp-lease.json": "static-dhcp-lease.json"
-            },
-            "CommandLineFlags": [
-                "-static_network_config=/etc/gokrazy/static-dhcp-lease.json"
-            ]
-        },
-        "github.com/gokrazy/gokrazy/cmd/randomd": {
-            "ExtraFileContents": {
-                "/etc/machine-id": "....\n"
-            }
-        },
-        "github.com/gokrazy/wifi": {
-            "ExtraFilePaths": {
-                "/etc/wifi.json": "wifi.json"
-            }
-        },
-        "github.com/rabidaudio/inshrimpentation": {
-            "Environment": [
-                "APP_ENV=production",
-                "PORT=8080"
-            ],
-            "CommandLineFlags": [
-                "serve"
-            ]
-        },
-        "github.com/bluenviron/mediamtx": {
-            "ExtraFilePaths": {
-                "/usr/local/etc/mediamtx.yml": "mediamtx.yml"
-            }
-        },
-        "github.com/AlexxIT/go2rtc": {
-            "ExtraFilePaths": {
-                "/go2rtc/go2rtc.yaml": "go2rtc.yaml"
-            }
-        }
+    "github.com/bluenviron/mediamtx": {
+      "ExtraFilePaths": {
+        "/usr/local/etc/mediamtx.yml": "mediamtx.yml"
+      }
     },
-    "SerialConsole": "disabled",
-    "InternalCompatibilityFlags": {}
+    "github.com/gokrazy/breakglass": {
+      "ExtraFilePaths": {
+        "/etc/breakglass.authorized_keys": "breakglass.authorized_keys"
+      },
+      "CommandLineFlags": [
+        "-authorized_keys=/etc/breakglass.authorized_keys"
+      ]
+    },
+    "github.com/gokrazy/gokrazy/cmd/dhcp": {
+      "ExtraFilePaths": {
+        "/etc/gokrazy/static-dhcp-lease.json": "static-dhcp-lease.json"
+      },
+      "CommandLineFlags": [
+        "-static_network_config=/etc/gokrazy/static-dhcp-lease.json"
+      ]
+    },
+    "github.com/gokrazy/gokrazy/cmd/randomd": {
+      "ExtraFileContents": {
+        "/etc/machine-id": "....\n"
+      }
+    },
+    "github.com/gokrazy/wifi": {
+      "ExtraFilePaths": {
+        "/etc/wifi.json": "wifi.json"
+      }
+    },
+    "github.com/rabidaudio/inshrimpentation": {
+      "Environment": [
+        "APP_ENV=production",
+        "PORT=8080"
+      ],
+      "CommandLineFlags": [
+        "serve"
+      ]
+    }
+  },
+  "SerialConsole": "disabled",
+  "BootloaderExtraLines": [
+    "dtparam=audio=off",
+    "dtparam=i2c_arm=on",
+    "dtoverlay=pwm-2chan,pin=12,func=4,pin2=13,func2=4",
+    "dtoverlay=w1-gpio"
+  ],
+  "InternalCompatibilityFlags": {}
 }

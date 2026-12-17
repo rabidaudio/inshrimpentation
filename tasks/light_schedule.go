@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/rabidaudio/inshrimpentation/database"
-	"github.com/rabidaudio/inshrimpentation/dni"
+	"github.com/rabidaudio/inshrimpentation/gni"
 	"github.com/rabidaudio/inshrimpentation/instruments"
 	"github.com/rabidaudio/inshrimpentation/logger"
 )
@@ -30,7 +30,7 @@ type LightingConfig struct {
 }
 
 // global instance
-var lightIr dni.Irradiance
+var lightIr *gni.Irradiance
 
 func init() {
 	database.RegisterOptionType(string(AmbientLighting), reflect.TypeOf(LightingConfig{}))
@@ -41,27 +41,37 @@ func setAmbientLighting(ctx context.Context, opts any) ([]*database.Measurement,
 	if !ok {
 		return nil, nil, fmt.Errorf("invalid opts: %v", opts)
 	}
+	now := time.Now()
+	ll, err := ComputeLightLevel(now, &pops)
+	if err != nil {
+		return nil, nil, err
+	}
+	logger.Infoc(ctx, "setting lighting to white=%v blue=%v", ll.White, ll.Blue)
+	err = instruments.Lights().SetLevels(ll)
+	return nil, nil, err
+}
+
+func ComputeLightLevel(t time.Time, conf *LightingConfig) (instruments.LightLevels, error) {
 	if lightIr == nil {
 		// lazy init
-		ir, err := dni.New()
+		ir, err := gni.Default()
 		if err != nil {
-			return nil, nil, err
+			return instruments.LightLevels{}, err
 		}
 		lightIr = ir
 	}
 
-	now := time.Now()
-	ir := lightIr.At(now) // the irradiance in W/m^2
-	if pops.ScaleFactor > 0 {
-		ir *= pops.ScaleFactor
+	ir := lightIr.At(t) // the irradiance in W/m^2
+	if conf.ScaleFactor > 0 {
+		ir *= conf.ScaleFactor
 	}
 	ll := instruments.LightLevels{
 		Blue:  irradianceToLevel(ir),
 		White: irradianceToLevel(ir),
 	}
 	min := instruments.LightLevels{
-		Blue:  instruments.FloatToLevel(pops.MinLevels.Blue),
-		White: instruments.FloatToLevel(pops.MinLevels.White),
+		Blue:  instruments.FloatToLevel(conf.MinLevels.Blue),
+		White: instruments.FloatToLevel(conf.MinLevels.White),
 	}
 	if ll.Blue < min.Blue {
 		ll.Blue = min.Blue
@@ -69,10 +79,7 @@ func setAmbientLighting(ctx context.Context, opts any) ([]*database.Measurement,
 	if ll.White < min.White {
 		ll.White = min.White
 	}
-
-	logger.Infoc(ctx, "setting lighting to white=%v blue=%v", ll.White, ll.Blue)
-	err := instruments.Lights().SetLevels(ll, false)
-	return nil, nil, err
+	return ll, nil
 }
 
 func irradianceToLevel(ir float64) instruments.LightLevel {

@@ -5,6 +5,7 @@ import (
 	"sync"
 
 	"github.com/peergum/go-rpio/v5"
+	"github.com/rabidaudio/api/env"
 )
 
 const frequency = math.MaxUint16
@@ -12,7 +13,6 @@ const frequency = math.MaxUint16
 type LightLevel uint16
 
 const LevelOn LightLevel = math.MaxUint16
-const LevelOff LightLevel = 0
 
 type LightLevels struct {
 	White, Blue LightLevel
@@ -55,54 +55,39 @@ func (l *light) SetLevel(level LightLevel) error {
 		return nil
 	}
 	l.level = level
-	rpio.SetDutyCycleWithPwmMode(l.pin, uint32(level), frequency, rpio.Balanced)
+	if env.IsProd() {
+		rpio.SetDutyCycleWithPwmMode(l.pin, uint32(level), frequency, rpio.MarkSpace)
+	}
 	return nil
 }
 
 type Lighting struct {
-	sync.Mutex
-
-	initalized  bool
+	lock        sync.Mutex
 	white, blue light
 }
 
 func (l *Lighting) GetLevels() (LightLevels, error) {
-	if err := l.init(); err != nil {
-		return LightLevels{}, err
-	}
 	return LightLevels{White: l.white.level, Blue: l.blue.level}, nil
 }
 
-func (l *Lighting) SetLevels(levels LightLevels, holdLock bool) error {
-	if err := l.init(); err != nil {
-		return err
+type ReleaseFn func()
+type SetFn func(levels LightLevels) error
+
+func (l *Lighting) Acquire() (SetFn, ReleaseFn) {
+	l.lock.Lock()
+
+	rfn := l.lock.Unlock
+	setfn := func(ll LightLevels) error {
+		return l.set(ll.White, ll.Blue)
 	}
-	l.Lock()
-	if !holdLock {
-		defer l.Unlock()
-	}
+	return setfn, rfn
+}
+
+func (l *Lighting) SetLevels(levels LightLevels) error {
+	l.lock.Lock()
+	defer l.lock.Unlock()
 
 	return l.set(levels.White, levels.Blue)
-}
-
-func (l *Lighting) Close() error {
-	return rpio.Close()
-}
-
-func (l *Lighting) init() error {
-	l.Lock()
-	defer l.Unlock()
-	if l.initalized {
-		return nil
-	}
-
-	if err := rpio.Open(); err != nil {
-		return err
-	}
-
-	l.set(0, 0)
-	l.initalized = true
-	return nil
 }
 
 func (l *Lighting) set(w, b LightLevel) error {

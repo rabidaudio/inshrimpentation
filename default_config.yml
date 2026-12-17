@@ -10,9 +10,9 @@ tasks:
   needs_cleaning:
     interval: 672h # 4 weeks: replace filters, trim plants, and if necessary change water
   ambient_lighting:
-    interval: 1m
+    interval: 15s
     options:
       scale_factor: 0.2 # scale the peak irradance of 1KW/m^2 by 20% since the peak output of the light is 140W/m^2
       min_levels:
         white: 0
-        blue: 0.1 # always keep some blue light on so we can see the shrimps
+        blue: 0.05 # always keep some blue light on so we can see the shrimps
